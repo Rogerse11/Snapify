@@ -1,0 +1,7 @@
+node_modules
+dist
+tests/out
+*.local
+e2e/shots
+e2e/*.photolog
+*.tsbuildinfo

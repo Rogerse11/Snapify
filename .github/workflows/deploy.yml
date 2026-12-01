@@ -1,0 +1,76 @@
+# Test, build and deploy FieldLog to GitHub Pages on every push to main.
+# A deploy only happens if every persistence/backup test passes and the
+# Python validator accepts a package produced by the app's own exporter.
+name: Test and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false # never cut off a deploy that is already publishing
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc -b
+
+      - name: Persistence, backup, recovery and migration tests
+        run: npm test
+
+      - name: Python validator accepts an app-generated package
+        run: |
+          pip install jsonschema
+          python tools/validate_photolog.py tests/out/sample.photolog
+          if python tools/validate_photolog.py tests/out/corrupted.photolog; then
+            echo "Validator failed to reject a corrupted package" && exit 1
+          fi
+
+      - name: Build for GitHub Pages
+        env:
+          # Project site lives at https://<user>.github.io/<RepoName>/
+          # For a custom domain, change this to "/" and add public/CNAME.
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

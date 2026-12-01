@@ -1,0 +1,565 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fieldlog.app/schema/photolog-manifest-1.0.0.json",
+  "title": ".photolog manifest 1.0.0",
+  "description": "manifest.json at the root of a .photolog ZIP package. See docs/PHOTOLOG_FORMAT.md.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "photolog"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "exportId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "exportedAt": {
+      "type": "string"
+    },
+    "generator": {
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "app",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "part": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "index",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "projectNumber": {
+            "type": "string"
+          },
+          "client": {
+            "type": "string"
+          },
+          "inspector": {
+            "type": "string"
+          },
+          "inspectionDate": {
+            "type": "string"
+          },
+          "structureId": {
+            "type": "string"
+          },
+          "corridor": {
+            "type": "string"
+          },
+          "taskOrder": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "archived"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "changeSeq": {
+            "type": "integer"
+          },
+          "customFields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "fieldId": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "fieldId",
+                "key",
+                "label",
+                "type",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "order"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "photoCountTotal": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "areaId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "order": {
+                  "type": "integer"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "component": {
+                  "type": "string"
+                },
+                "locationDescription": {
+                  "type": "string"
+                },
+                "capturedAt": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "importedAt": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "camera",
+                    "library",
+                    "restore",
+                    "recovered"
+                  ]
+                },
+                "originalFileName": {
+                  "type": "string"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "width": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "height": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "gps": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "latitude": {
+                          "type": "number",
+                          "minimum": -90,
+                          "maximum": 90
+                        },
+                        "longitude": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        "altitude": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "accuracy": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "altitudeAccuracy": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "timestamp": {
+                          "type": "string"
+                        },
+                        "source": {
+                          "type": "string",
+                          "const": "device"
+                        }
+                      },
+                      "required": [
+                        "latitude",
+                        "longitude",
+                        "altitude",
+                        "accuracy",
+                        "altitudeAccuracy",
+                        "timestamp",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "gpsStatus": {
+                  "type": "string"
+                },
+                "customFields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fieldId": {
+                        "type": "string"
+                      },
+                      "key": {
+                        "type": "string"
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "fieldId",
+                      "key",
+                      "label",
+                      "type",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "annotationRevision": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "files": {
+                  "type": "object",
+                  "properties": {
+                    "original": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "rendered": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "thumbnail": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "annotations": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "original",
+                    "rendered",
+                    "thumbnail",
+                    "annotations"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "areaId",
+                "order",
+                "description",
+                "component",
+                "locationDescription",
+                "capturedAt",
+                "importedAt",
+                "source",
+                "originalFileName",
+                "mimeType",
+                "bytes",
+                "sha256",
+                "width",
+                "height",
+                "gps",
+                "gpsStatus",
+                "customFields",
+                "annotationRevision",
+                "files"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "projectNumber",
+          "client",
+          "inspector",
+          "inspectionDate",
+          "structureId",
+          "corridor",
+          "taskOrder",
+          "notes",
+          "status",
+          "createdAt",
+          "updatedAt",
+          "changeSeq",
+          "customFields",
+          "areas",
+          "photoCountTotal",
+          "photos"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "templates": {
+      "type": "string",
+      "minLength": 1
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "original",
+              "rendered",
+              "thumbnail",
+              "annotation",
+              "templates"
+            ]
+          }
+        },
+        "required": [
+          "path",
+          "sha256",
+          "bytes",
+          "mimeType",
+          "role"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "schemaVersion",
+    "exportId",
+    "exportedAt",
+    "generator",
+    "part",
+    "projects",
+    "templates",
+    "files",
+    "warnings"
+  ],
+  "additionalProperties": false
+}
